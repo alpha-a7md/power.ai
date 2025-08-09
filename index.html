@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Power.ai</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-power">POWER</span><span class="logo-dot">.ai</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#tools">Tools</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Turn ideas into <span class="accent">images & audio</span> with AI</h1>
+          <p class="subtitle">Start with one tool — type a prompt and press generate. We'll keep adding features.</p>
+
+          <form id="demo-form" class="demo-form">
+            <input id="prompt" type="text" placeholder="Type a description, e.g. 'A cat playing at sunset in a park'" />
+            <button type="submit" class="btn primary">Generate</button>
+          </form>
+
+          <div class="hero-actions">
+            <a href="#tools" class="btn ghost">See tools</a>
+            <a href="#about" class="btn outline">Learn more</a>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="preview-card">
+            <div class="preview-label">Quick preview</div>
+            <div class="preview-image" id="preview-image">
+              <div class="placeholder">Generated image will appear here</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools" class="tools container">
+      <h2 class="section-title">Our tools</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Text → Speech</h3>
+          <p>Enter text and we'll convert it to natural-sounding audio you can download.</p>
+          <div class="card-actions">
+            <button class="btn small">Try now</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>AI Image Generation</h3>
+          <p>Describe a scene and get a high-quality AI-generated image.</p>
+          <div class="card-actions">
+            <button class="btn small">Try now</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Helpers</h3>
+          <p>Text enhancers, idea generators, and formatting tools to speed up your workflow.</p>
+          <div class="card-actions">
+            <button class="btn small">Explore</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h2 class="section-title">About Power.ai</h2>
+      <p>Power.ai empowers creators to turn written ideas into visual and audio outputs using modern AI technologies.</p>
+    </section>
+
+    <footer id="contact" class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2025 Power.ai</div>
+        <div>Contact: contact@power.ai</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple demo: on submit show a placeholder then a sample image
+    document.getElementById('demo-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      const prompt = document.getElementById('prompt').value.trim();
+      const preview = document.getElementById('preview-image');
+      if(!prompt){
+        alert('Please type a prompt.');
+        return;
+      }
+      preview.innerHTML = '<div class="generated">Generating: "' + escapeHtml(prompt) + '"</div>';
+      // simulate generation delay
+      setTimeout(()=> {
+        preview.innerHTML = '<img src="https://via.placeholder.com/640x400.png?text=Generated+Image" alt="Generated image" />';
+      }, 1200);
+    });
+
+    function escapeHtml(s){
+      return s.replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])});
+    }
+  </script>
+</body>
+</html>
